@@ -36,7 +36,8 @@ global_static = ["builtin_metadata"]
 # (e.g. `default-features = false`) to fall back to prost-build's `protoc`
 # invocation. This feature does not affect the crate's public API: prost-build
 # generates identical Rust types from either path.
-protox = ["dep:protox"]
+protox = ["dep:prost-build", "dep:protox"]
+protoc = ["dep:prost-build"]
 
 regex = ["dep:regex"]
 lite = ["dep:regex-lite"]
@@ -78,7 +79,7 @@ rustc-hash = { version = "2.1" }
 digest = { version = "0.11", optional = true }
 
 [build-dependencies]
-prost-build = "0.14"
+prost-build = { version = "0.14", optional = true }
 # Pure-Rust protobuf compiler so building this crate does NOT require a system
 # `protoc` binary. Gated behind the (default) `protox` feature; when disabled
 # the build script falls back to prost-build's `protoc`-based `compile_protos`.
