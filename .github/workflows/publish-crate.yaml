@@ -13,11 +13,16 @@ jobs:
     publish:
         runs-on: ubuntu-latest
         steps:
+            - name: Harden the runner (Audit all outbound calls)
+              uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+              with:
+                egress-policy: audit
+
             - name: Checkout repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
             - name: Set up Rust
-              uses: dtolnay/rust-toolchain@1.90.0
+              uses: dtolnay/rust-toolchain@547f64eaa184fd62768e02b77019e5408713ca53 # 1.90.0
 
             - name: Install protoc (apt)
               run: |
@@ -49,7 +54,7 @@ jobs:
 
             - name: Create GitHub Release
               if: steps.pub_main.outputs.published == 'true'
-              uses: softprops/action-gh-release@v2
+              uses: step-security/action-gh-release@dc29ef0d1f6f9a032a97ec797d9cb7ea788dde41 # v2.6.1
               with:
                   tag_name: v${{ steps.pub_main.outputs.version }}
                   name: Release v${{ steps.pub_main.outputs.version }}

@@ -14,11 +14,16 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
+            - name: Harden the runner (Audit all outbound calls)
+              uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+              with:
+                egress-policy: audit
+
             - name: Checkout repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
             - name: Generate Metadata using Dagger
-              uses: dagger/dagger-for-github@v8.4.1
+              uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
               with:
                   version: "latest"
                   call: generate --source . --tag latest-supported export --path .
@@ -40,14 +45,14 @@ jobs:
 
             - name: Run Tests using Dagger
               if: steps.check.outputs.changes == 'true'
-              uses: dagger/dagger-for-github@v8.4.1
+              uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
               with:
                   version: "latest"
                   call: test --source . --fuzz-time 60
 
             - name: Create Pull Request
               if: steps.check.outputs.changes == 'true'
-              uses: peter-evans/create-pull-request@v6
+              uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6.1.0
               with:
                   token: ${{ secrets.GITHUB_TOKEN }}
                   commit-message: "[release] Update metadata to latest and bump version to ${{ steps.check.outputs.new_version }}"
